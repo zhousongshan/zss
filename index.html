@@ -316,61 +316,7 @@
             gap: var(--spacing-xs);
         }
 
-        .detail-actions-section {
-            display: flex;
-            gap: var(--spacing-sm);
-            margin-bottom: var(--spacing-md);
-        }
-
-        .btn-follow-detail {
-            flex: 1;
-            background: var(--primary-gradient);
-            color: white;
-            border: none;
-            padding: var(--spacing-md);
-            border-radius: var(--border-radius-md);
-            font-size: var(--font-size-lg);
-            font-weight: var(--font-weight-semibold);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-follow-detail.followed {
-            background: var(--success-gradient);
-        }
-
-        .btn-unfollow-detail {
-            flex: 1;
-            background: var(--color-background);
-            color: var(--color-text-secondary);
-            border: none;
-            padding: var(--spacing-md);
-            border-radius: var(--border-radius-md);
-            font-size: var(--font-size-lg);
-            font-weight: var(--font-weight-semibold);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-share-detail {
-            display: none;
-            background: var(--warning-gradient);
-            color: white;
-            border: none;
-            padding: var(--spacing-md);
-            border-radius: var(--border-radius-md);
-            font-size: var(--font-size-lg);
-            font-weight: var(--font-weight-semibold);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            align-items: center;
-            justify-content: center;
-            gap: var(--spacing-sm);
-        }
-
-        .btn-share-detail.active {
-            display: flex;
-        }
+        
 
         .bottom-nav {
             position: fixed;
@@ -1195,7 +1141,73 @@
             line-height: 1.6;
         }
 
+        .recharge-option {
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
 
+        .recharge-option:hover {
+            background: #e3f2fd;
+            transform: translateX(4px);
+        }
+
+        .exchange-option {
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .exchange-option:hover {
+            background: #e8f5e9;
+            transform: translateX(4px);
+        }
+
+        .payment-option {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .payment-option:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .payment-option.selected {
+            background: #e3f2fd;
+            border: 2px solid var(--color-primary);
+        }
+
+        .points-history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .points-history-item:last-child {
+            border-bottom: none;
+        }
+
+        .points-history-item .points-change {
+            font-weight: 600;
+        }
+
+        .points-history-item .points-change.positive {
+            color: var(--color-success);
+        }
+
+        .points-history-item .points-change.negative {
+            color: var(--color-danger);
+        }
 
         .bottom-disclaimer {
             position: fixed;
@@ -1262,10 +1274,17 @@
         <div class="header">
             <h1>追了么</h1>
         </div>
-        <div class="risk-warning">
-            <strong>⚠️ 重要风险提示</strong>
-            本工具仅供投研信息展示，不构成任何投资建议。股市有风险，投资需谨慎。请您根据自身情况审慎决策，独立承担投资风险。
+        <div class="search-box" style="margin: 16px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="home-search-input" placeholder="输入股票代码或板块名称" style="flex: 1; border: none; outline: none; font-size: 14px; margin-left: 8px;">
+            <button id="home-search-btn" style="background: var(--primary-gradient); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-size: 14px; cursor: pointer;">搜索</button>
         </div>
+        <div id="search-error" style="display: none; color: #ff6b6b; font-size: 12px; margin: 0 16px 16px; text-align: center;">请输入有效的股票代码或板块名称</div>
+        <div id="search-results" style="display: none; padding: 0 16px 16px;"></div>
+
         <div class="pull-refresh" id="pull-refresh">↓ 下拉刷新数据</div>
         <div class="industry-list" id="industry-list-home"></div>
 
@@ -1276,33 +1295,9 @@
         <div class="header">
             <button class="header-back" onclick="goBack()">←</button>
             <h1 id="detail-title">商业航天</h1>
-            <div class="detail-header-actions">
-                <button class="btn-share" onclick="share()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="18" cy="5" r="3"></circle>
-                        <circle cx="6" cy="12" r="3"></circle>
-                        <circle cx="18" cy="19" r="3"></circle>
-                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                    </svg>
-                </button>
-            </div>
         </div>
         <div class="detail-content">
-            <div class="detail-actions-section">
-                <button class="btn-follow-detail" id="detail-follow-btn" onclick="handleFollowAction('follow')">追了</button>
-                <button class="btn-unfollow-detail" id="detail-unfollow-btn" onclick="handleFollowAction('unfollow')">不追</button>
-                <button class="btn-share-detail" id="detail-share-btn" onclick="share()">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="18" cy="5" r="3"></circle>
-                        <circle cx="6" cy="12" r="3"></circle>
-                        <circle cx="18" cy="19" r="3"></circle>
-                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                    </svg>
-                    分享
-                </button>
-            </div>
+
             <div class="card">
                 <div class="card-title">主线总览</div>
                 <div class="overview-grid">
@@ -1349,6 +1344,11 @@
                     <canvas id="line-chart"></canvas>
                 </div>
             </div>
+
+            <div class="card">
+                <div class="card-title">相关公司AI体检</div>
+                <div class="company-list" id="related-companies"></div>
+            </div>
         </div>
 
     </div>
@@ -1358,20 +1358,20 @@
         <div class="header">
             <h1>行了么</h1>
         </div>
-        <div id="ai-button-section" style="padding: 40px 20px; text-align: center;">
-            <button class="ai-button" onclick="startAIPrediction()">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <div id="ai-button-section" style="padding: 80px 20px; text-align: center; min-height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <button class="ai-button" onclick="startAIPrediction()" style="background: linear-gradient(135deg, #ff6b6b 0%, #ffa502 100%); color: white; border: none; padding: 20px 40px; border-radius: 50px; font-size: 20px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 8px 32px rgba(255, 107, 107, 0.4); transition: all 0.3s ease; max-width: 280px; width: 100%;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="10"></circle>
                     <path d="M12 16v-4"></path>
                     <path d="M12 8h.01"></path>
                 </svg>
                 AI预测
             </button>
-            <p style="color: #999; font-size: 14px; margin-top: 16px;">点击开启AI预测服务</p>
+            <p style="color: #999; font-size: 14px; margin-top: 20px;">点击开启AI预测服务</p>
         </div>
-        <div id="prediction-section" style="display: none;">
-            <div class="section-title" style="margin-top: 0;">🔥 热门板块预测</div>
-            <div class="industry-list" id="prediction-list"></div>
+        <div id="prediction-section" style="display: none; padding: 20px;">
+            <div class="section-title" style="margin-top: 0; margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: 600; color: #1a1a2e;">🔥 热门板块预测</div>
+            <div class="industry-grid" id="prediction-list" style="grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0;"></div>
         </div>
 
     </div>
@@ -1382,59 +1382,71 @@
             <button class="header-back" onclick="goBack()">←</button>
             <h1 id="ai-detail-title">商业航天 · AI预测</h1>
         </div>
-        <div class="detail-content">
-            <div class="card">
-                <div class="card-title">当前阶段</div>
-                <div style="text-align: center; font-size: 18px; font-weight: 600; color: #667eea; padding: 20px 0;">
-                    S3→S4 主升→透支边缘
-                </div>
-                <div style="background: #e8f4fd; padding: 16px; border-radius: 12px; margin-top: 16px;">
-                    <div style="font-size: 14px; font-weight: 600; color: #1565c0; margin-bottom: 8px;">📋 决策理由</div>
-                    <div style="font-size: 13px; line-height: 1.6; color: #1976d2;">
-                        该板块已连续8周处于高热度区间，资金流入放缓，换手率持续高位，表明多空分歧加剧。结合历史规律，S3→S4阶段往往面临阶段性回调风险。
+        <div class="detail-content" style="padding: 16px;">
+            <div class="card" style="margin-bottom: 16px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+                <div style="padding: 20px;">
+                    <div style="font-size: 18px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                        <span>📌</span>
+                        <span id="industry-name">商业航天 / 卫星互联网</span>
                     </div>
-                </div>
-            </div>
+                    <div style="margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                        <span>🏷️</span>
+                        <span style="font-size: 14px; color: #666;">行情阶段：主升浪末期 → 透支边缘（S3→S4）</span>
+                    </div>
+                    <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+                        <span>🎯</span>
+                        <span style="font-size: 14px; color: #666;">行动建议：减仓 / 不再加仓</span>
+                    </div>
 
-            <div class="card">
-                <div class="card-title">触发条件与行动建议</div>
-                
-                <div style="margin-bottom: 20px;">
-                    <div style="font-size: 14px; font-weight: 600; color: #1a1a2e; margin-bottom: 12px;">🔍 触发条件</div>
-                    <div style="line-height: 2;">
-                        <div style="display: flex; align-items: flex-start; margin-bottom: 12px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
-                            <span style="background: #667eea; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; margin-right: 12px; flex-shrink: 0;">1</span>
-                            <span>连续8周热度维持在85分以上</span>
-                        </div>
-                        <div style="display: flex; align-items: flex-start; margin-bottom: 12px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
-                            <span style="background: #667eea; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; margin-right: 12px; flex-shrink: 0;">2</span>
-                            <span>换手率连续3天超过15%</span>
-                        </div>
-                        <div style="display: flex; align-items: flex-start; padding: 12px; background: #f8f9fa; border-radius: 8px;">
-                            <span style="background: #667eea; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; margin-right: 12px; flex-shrink: 0;">3</span>
-                            <span>主力资金连续流出超过2天</span>
+                    <div style="margin-bottom: 20px;">
+                        <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                        <span>💡</span>
+                        通俗解读：
+                    </div>
+                        <div style="background: #fff9e6; padding: 16px; border-radius: 12px; line-height: 1.6; color: #e65100; border-left: 4px solid #ffa502;">
+                            这个板块最近涨得太猛了，已经超过了公司实际业绩能支撑的价格，就像气球吹得太满容易破一样，接下来很可能会回调下跌。
+                            建议你先把部分盈利落袋为安，不要再追高买入，同时把资金从短线炒作转向更稳健的配置。
                         </div>
                     </div>
-                </div>
 
-                <div>
-                    <div style="font-size: 14px; font-weight: 600; color: #1a1a2e; margin-bottom: 12px;">💡 行动建议</div>
-                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                        <span style="background: #ff6b6b; color: white; padding: 12px 24px; border-radius: 30px; font-size: 15px; font-weight: 600;">🚨 减仓至3成以下</span>
-                        <span style="background: #e0e0e0; color: #666; padding: 12px 24px; border-radius: 30px; font-size: 15px; font-weight: 600;">❌ 停止加仓</span>
+                    <div style="margin-bottom: 20px;">
+                        <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                            <span>📊</span>
+                            数据支撑：
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                            <div style="background: #f8f9fa; padding: 12px; border-radius: 12px;">
+                                <div style="font-size: 13px; color: #666; margin-bottom: 8px;">基本面</div>
+                                <div style="font-size: 16px; font-weight: 600; color: #667eea;">★★★☆☆</div>
+                                <div style="font-size: 12px; color: #999; margin-top: 4px;">政策强，业绩未兑现</div>
+                            </div>
+                            <div style="background: #f8f9fa; padding: 12px; border-radius: 12px;">
+                                <div style="font-size: 13px; color: #666; margin-bottom: 8px;">资金面</div>
+                                <div style="font-size: 16px; font-weight: 600; color: #667eea;">★★★★☆</div>
+                                <div style="font-size: 12px; color: #999; margin-top: 4px;">资金流入但有出逃迹象</div>
+                            </div>
+                            <div style="background: #f8f9fa; padding: 12px; border-radius: 12px;">
+                                <div style="font-size: 13px; color: #666; margin-bottom: 8px;">情绪面</div>
+                                <div style="font-size: 16px; font-weight: 600; color: #667eea;">★★★★★</div>
+                                <div style="font-size: 12px; color: #999; margin-top: 4px;">情绪过热，估值处于近3年高位</div>
+                            </div>
+                            <div style="background: #f8f9fa; padding: 12px; border-radius: 12px;">
+                                <div style="font-size: 13px; color: #666; margin-bottom: 8px;">风险面</div>
+                                <div style="font-size: 16px; font-weight: 600; color: #667eea;">★★★★☆</div>
+                                <div style="font-size: 12px; color: #999; margin-top: 4px;">高风险：估值泡沫+高位震荡</div>
+                            </div>
+                        </div>
                     </div>
-                    <div style="margin-top: 12px; font-size: 13px; color: #666; line-height: 1.6;">
-                        • 已获利仓位建议分批止盈<br>
-                        • 保留底仓观察后续走势<br>
-                        • 待调整到位后再考虑回补
-                    </div>
-                </div>
-            </div>
 
-            <div class="card">
-                <div class="card-title">通俗解释</div>
-                <div style="background: #fff9e6; padding: 20px; border-radius: 12px; line-height: 1.8; color: #e65100;">
-                    涨太快容易回调，别追高，保住收益更重要！就像爬山爬到山顶，先下来歇会儿，等看准了再往上爬。
+                    <div style="background: var(--warning-gradient); color: white; padding: 16px; border-radius: 12px;">
+                        <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                            <span>⚠️</span>
+                            重要提示：
+                        </div>
+                        <div style="font-size: 13px; line-height: 1.6;">
+                            本内容仅为行业板块公开信息的整理与客观分析，不构成任何投资建议，不推荐买卖任何股票，股市有风险，投资需谨慎。
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1446,7 +1458,18 @@
         <div class="header">
             <h1>产业链</h1>
         </div>
-        <div class="section-title">推荐行业板块</div>
+        <div class="search-box" style="margin: 16px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="chain-search-input" placeholder="输入公司名称或股票代码" style="flex: 1; border: none; outline: none; font-size: 14px; margin-left: 8px;">
+            <button id="chain-search-btn" style="background: var(--primary-gradient); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-size: 14px; cursor: pointer;">搜索</button>
+        </div>
+        <div id="chain-search-suggestions" style="display: none; position: absolute; top: 100px; left: 16px; right: 16px; background: white; border-radius: 8px; box-shadow: var(--shadow-md); z-index: 100; max-height: 200px; overflow-y: auto;"></div>
+        <div id="chain-search-loading" style="display: none; text-align: center; padding: 16px; color: #666;">搜索中...</div>
+        <div id="chain-search-results" style="display: none; padding: 0 16px 16px;"></div>
+        <div class="section-title" id="chain-section-title">推荐行业板块</div>
         <div class="industry-grid" id="industry-grid">
             <div class="industry-chip" style="--bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" onclick="goToCompanies('人工智能')">
                 <div style="font-size: 24px; margin-bottom: 8px;">🤖</div>
@@ -1484,7 +1507,7 @@
         </div>
         <div class="detail-content">
             <div class="card">
-                <div class="card-title">相关公司</div>
+                <div class="card-title">相关公司AI体检</div>
                 <div class="company-list" id="all-companies"></div>
             </div>
         </div>
@@ -1498,9 +1521,13 @@
             <h1 id="company-title">某航天材料公司 · 公司体检</h1>
         </div>
         <div class="detail-content">
+            <!-- 1. 公司基本信息 -->
             <div class="card">
-                <div class="card-title">公司简况</div>
+                <div class="card-title">公司基本信息</div>
                 <div style="line-height: 1.8; color: #666; font-size: 14px;">
+                    <p style="margin-bottom: 12px;"><strong>公司名称：</strong>某航天材料公司</p>
+                    <p style="margin-bottom: 12px;"><strong>股票代码：</strong>600001</p>
+                    <p style="margin-bottom: 12px;"><strong>所属行业：</strong>国防军工 - 航空航天 - 新材料</p>
                     <p style="margin-bottom: 12px;"><strong>主营业务：</strong>航空航天复合材料研发、生产与销售，是国内领先的高端材料供应商。</p>
                     <p style="margin-bottom: 12px;"><strong>市场地位：</strong>国内市占率约25%，技术壁垒高，下游客户覆盖主要航天军工企业。</p>
                     <p><strong>核心优势：</strong>拥有多项自主知识产权，研发投入持续增长，产品供不应求。</p>
@@ -1513,8 +1540,9 @@
                 </div>
             </div>
 
+            <!-- 2. 财务体检 -->
             <div class="card">
-                <div class="card-title">2025年报核心指标</div>
+                <div class="card-title">财务体检</div>
                 <div class="finance-grid">
                     <div class="finance-item">
                         <div class="finance-label">营业收入</div>
@@ -1541,51 +1569,110 @@
                         <div class="finance-value">22.8%</div>
                     </div>
                 </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">财务AI分析</div>
-                <div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); padding: 16px; border-radius: 12px; border-left: 4px solid #667eea;">
-                    <div style="font-size: 14px; font-weight: 600; color: #667eea; margin-bottom: 12px;">🤖 AI综合评分：A+</div>
+                <div style="background: linear-gradient(135deg, #4ecdc415 0%, #44a08d15 100%); padding: 16px; border-radius: 12px; border-left: 4px solid #4ecdc4; margin-top: 16px;">
+                    <div style="font-size: 14px; font-weight: 600; color: #2e7d32; margin-bottom: 12px;">📊 财务评分：优秀</div>
                     <div style="line-height: 1.8; color: #555; font-size: 13px;">
-                        <p style="margin-bottom: 10px;"><strong style="color: #2e7d32;">✓ 营收利润高速增长：</strong>连续3年保持30%以上增速，成长能力优秀。</p>
-                        <p style="margin-bottom: 10px;"><strong style="color: #2e7d32;">✓ 盈利能力突出：</strong>毛利率持续提升，说明产品竞争力不断增强。</p>
-                        <p style="margin-bottom: 10px;"><strong style="color: #2e7d32;">✓ 现金流健康：</strong>经营现金流净额持续为正，财务风险低。</p>
-                        <p><strong style="color: #f57c00;">⚠ 需关注：</strong>应收账款有所增加，需留意回款情况。</p>
+                        <p style="margin-bottom: 10px;"><strong style="color: #2e7d32;">✓ 盈利状况：</strong>连续3年保持30%以上增速，盈利能力优秀。</p>
+                        <p style="margin-bottom: 10px;"><strong style="color: #2e7d32;">✓ 现金流：</strong>经营现金流净额持续为正，财务风险低。</p>
+                        <p><strong style="color: #2e7d32;">✓ 负债水平：</strong>资产负债率合理，财务结构健康。</p>
                     </div>
                 </div>
             </div>
 
+            <!-- 3. 风险体检 -->
             <div class="card">
-                <div class="card-title">关键事件</div>
-                <div class="events-list">
-                    <div class="event-item">
-                        <span class="event-date">2026-03</span>
-                        <span class="event-content">获得某军工集团15亿元大订单</span>
-                    </div>
-                    <div class="event-item">
-                        <span class="event-date">2026-02</span>
-                        <span class="event-content">新一代复合材料研发成功并量产</span>
-                    </div>
-                    <div class="event-item">
-                        <span class="event-date">2026-01</span>
-                        <span class="event-content">年报预告超预期，利润增长65%-75%</span>
-                    </div>
-                    <div class="event-item">
-                        <span class="event-date">2025-12</span>
-                        <span class="event-content">入选国家级专精特新"小巨人"企业</span>
+                <div class="card-title">风险体检</div>
+                <div style="background: linear-gradient(135deg, #ff6b6b15 0%, #ffa50215 100%); padding: 16px; border-radius: 12px; border-left: 4px solid #ff6b6b;">
+                    <div style="font-size: 14px; font-weight: 600; color: #e65100; margin-bottom: 12px;">⚠️ 风险评估</div>
+                    <div style="line-height: 1.8; color: #555; font-size: 13px;">
+                        <p style="margin-bottom: 10px;"><strong>暴雷点：</strong>未发现重大潜在风险，公司经营稳健。</p>
+                        <p style="margin-bottom: 10px;"><strong>减持风险：</strong>控股股东近期无减持计划，股权结构稳定。</p>
+                        <p style="margin-bottom: 10px;"><strong>质押情况：</strong>股权质押比例低于10%，无平仓风险。</p>
+                        <p><strong>其他风险：</strong>应收账款有所增加，需留意回款情况。</p>
                     </div>
                 </div>
             </div>
 
+            <!-- 4. 市场情绪 -->
             <div class="card">
-                <div class="card-title">关联板块</div>
-                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                    <span class="related-industry" onclick="goToDetail('商业航天')">商业航天</span>
-                    <span class="related-industry" onclick="goToDetail('军工')">军工</span>
-                    <span class="related-industry" onclick="goToDetail('新材料')">新材料</span>
+                <div class="card-title">市场情绪</div>
+                <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-size: 14px; color: #666;">市场热度</span>
+                        <span style="font-size: 14px; font-weight: 600; color: #ff6b6b;">高</span>
+                    </div>
+                    <div style="height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden;">
+                        <div style="height: 100%; width: 85%; background: var(--warning-gradient); border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-size: 14px; color: #666;">资金流入</span>
+                        <span style="font-size: 14px; font-weight: 600; color: #2e7d32;">净流入</span>
+                    </div>
+                    <div style="height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden;">
+                        <div style="height: 100%; width: 70%; background: var(--success-gradient); border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-size: 14px; color: #666;">活跃度</span>
+                        <span style="font-size: 14px; font-weight: 600; color: #1565c0;">中高</span>
+                    </div>
+                    <div style="height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden;">
+                        <div style="height: 100%; width: 65%; background: var(--primary-gradient); border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-top: 16px;">
+                    <div style="font-size: 14px; font-weight: 600; color: #1a1a2e; margin-bottom: 12px;">🔥 热点事件</div>
+                    <div class="events-list">
+                        <div class="event-item">
+                            <span class="event-date">2026-03</span>
+                            <span class="event-content">获得某军工集团15亿元大订单</span>
+                        </div>
+                        <div class="event-item">
+                            <span class="event-date">2026-02</span>
+                            <span class="event-content">新一代复合材料研发成功并量产</span>
+                        </div>
+                        <div class="event-item">
+                            <span class="event-date">2026-01</span>
+                            <span class="event-content">年报预告超预期，利润增长65%-75%</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <!-- 5. 合规法务 -->
+            <div class="card">
+                <div class="card-title">合规法务</div>
+                <div style="background: linear-gradient(135deg, #1565c015 0%, #0d47a115 100%); padding: 16px; border-radius: 12px; border-left: 4px solid #1565c0;">
+                    <div style="font-size: 14px; font-weight: 600; color: #1565c0; margin-bottom: 12px;">⚖️ 合规状态</div>
+                    <div style="line-height: 1.8; color: #555; font-size: 13px;">
+                        <p style="margin-bottom: 10px;"><strong style="color: #2e7d32;">✓ 监管记录：</strong>近3年无重大监管处罚记录。</p>
+                        <p style="margin-bottom: 10px;"><strong style="color: #2e7d32;">✓ 诉讼案件：</strong>无重大诉讼纠纷。</p>
+                        <p><strong style="color: #2e7d32;">✓ 合规评级：</strong>良好</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. 综合总结 -->
+            <div class="card">
+                <div class="card-title">综合总结</div>
+                <div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); padding: 20px; border-radius: 12px; border-left: 4px solid #667eea;">
+                    <div style="font-size: 16px; font-weight: 600; color: #667eea; margin-bottom: 16px;">🤖 AI综合评分：A+</div>
+                    <div style="line-height: 1.8; color: #555; font-size: 14px; margin-bottom: 16px;">
+                        <p>该公司整体表现优秀，财务状况健康，风险可控，市场情绪积极，合规记录良好。公司在航空航天新材料领域具有核心竞争力，未来发展潜力较大。</p>
+                    </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <span style="background: #e8f5e9; color: #2e7d32; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;">财务健康</span>
+                        <span style="background: #e3f2fd; color: #1565c0; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;">风险可控</span>
+                        <span style="background: #fff3e0; color: #e65100; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;">市场看好</span>
+                        <span style="background: #f3e5f5; color: #7b1fa2; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;">合规良好</span>
+                    </div>
+                </div>
+            </div>
+
+
         </div>
 
     </div>
@@ -1600,14 +1687,14 @@
 
         <div class="section-title">我的功能</div>
         <div class="menu-list">
-            <div class="menu-item" onclick="showFollowedList()">
-                <div class="menu-icon">⭐</div>
-                <div class="menu-text">我的追了么</div>
-                <div class="menu-arrow">›</div>
-            </div>
             <div class="menu-item" onclick="showPredictionHistory()">
                 <div class="menu-icon">📊</div>
                 <div class="menu-text">AI预测历史</div>
+                <div class="menu-arrow">›</div>
+            </div>
+            <div class="menu-item" onclick="showPointsPage()">
+                <div class="menu-icon">🎁</div>
+                <div class="menu-text">我的积分</div>
                 <div class="menu-arrow">›</div>
             </div>
             <div class="menu-item">
@@ -1633,6 +1720,11 @@
                 <div class="menu-text">隐私政策<span class="compliance-badge">必读</span></div>
                 <div class="menu-arrow">›</div>
             </div>
+            <div class="menu-item" onclick="showDataManagement()">
+                <div class="menu-icon">🗃️</div>
+                <div class="menu-text">数据管理</div>
+                <div class="menu-arrow">›</div>
+            </div>
             <div class="menu-item" onclick="showComplianceInfo()">
                 <div class="menu-icon">⚖️</div>
                 <div class="menu-text">合规信息</div>
@@ -1642,15 +1734,7 @@
 
     </div>
 
-    <!-- 我的追了么页面 -->
-    <div id="page-followed" class="page">
-        <div class="header">
-            <button class="header-back" onclick="goBack()">←</button>
-            <h1>我的追了么</h1>
-        </div>
-        <div class="industry-list followed-list" id="followed-list"></div>
 
-    </div>
 
     <!-- AI预测历史页面 -->
     <div id="page-history" class="page">
@@ -1682,16 +1766,6 @@
             </svg>
             <span>行了么</span>
         </div>
-        <div class="nav-item" data-page="chain">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-                <line x1="6" y1="1" x2="6" y2="4"></line>
-                <line x1="10" y1="1" x2="10" y2="4"></line>
-                <line x1="14" y1="1" x2="14" y2="4"></line>
-            </svg>
-            <span>产业链</span>
-        </div>
         <div class="nav-item" data-page="profile">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -1703,32 +1777,21 @@
 
     <!-- 付费弹窗 -->
     <div class="modal-overlay" id="payment-modal">
-        <div class="modal">
-            <div class="modal-title">AI预测服务</div>
-            <div class="modal-content">
+        <div class="modal" style="max-width: 320px; padding: 24px;">
+            <div class="modal-title" style="font-size: 18px; margin-bottom: 20px;">AI预测服务</div>
+            <div class="modal-content" style="margin-bottom: 24px;">
                 解锁完整AI预测分析报告<br>
                 获取专业投资建议
             </div>
-            <div class="price-tag">¥9.9<span>/次</span></div>
-            <div class="modal-buttons">
-                <button class="btn-modal btn-modal-cancel" onclick="hidePaymentModal()">取消</button>
-                <button class="btn-modal btn-modal-confirm" onclick="confirmPayment()">确认支付</button>
+            <div class="price-tag" style="font-size: 32px; font-weight: 700; color: #ff6b6b; text-align: center; margin: 20px 0;">¥9.9<span style="font-size: 14px; color: #999;">/次</span></div>
+            <div class="modal-buttons" style="flex-direction: column; gap: 12px;">
+                <button class="btn-modal btn-modal-cancel" onclick="hidePaymentModal()" style="background: #f5f5f5; color: #666; padding: 14px; font-size: 16px;">取消</button>
+                <button class="btn-modal btn-modal-confirm" onclick="confirmPayment()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px; font-size: 16px;">确认支付</button>
             </div>
         </div>
     </div>
 
-    <!-- 分享提示弹窗 -->
-    <div class="modal-overlay" id="share-modal">
-        <div class="modal">
-            <div class="modal-title">分享成功</div>
-            <div class="modal-content">
-                已复制分享链接，快分享给好友吧！
-            </div>
-            <div class="modal-buttons">
-                <button class="btn-modal btn-modal-confirm" style="flex: 1;" onclick="hideShareModal()">好的</button>
-            </div>
-        </div>
-    </div>
+
 
     <!-- 首次启动协议弹窗 -->
     <div class="modal-overlay" id="agreement-modal">
@@ -1760,25 +1823,28 @@
 
     <!-- 风险确认弹窗 -->
     <div class="modal-overlay" id="risk-confirm-modal">
-        <div class="modal risk-confirm-modal">
-            <div class="modal-title">⚠️ 风险确认</div>
-            <div class="modal-content">
-                <div class="risk-item">
-                    <div class="risk-item-icon">!</div>
-                    <div class="risk-item-text">AI预测仅供参考，不构成投资建议</div>
+        <div class="modal risk-confirm-modal" style="max-width: 320px; padding: 24px;">
+            <div class="modal-title" style="font-size: 18px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <span style="font-size: 20px;">⚠️</span>
+                风险确认
+            </div>
+            <div class="modal-content" style="text-align: left; margin-bottom: 24px;">
+                <div style="background: #fff3e0; color: #e65100; padding: 12px; border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">!</span>
+                    <span>AI预测仅供参考，不构成投资建议</span>
                 </div>
-                <div class="risk-item">
-                    <div class="risk-item-icon">!</div>
-                    <div class="risk-item-text">市场有风险，投资需独立决策</div>
+                <div style="background: #fff3e0; color: #e65100; padding: 12px; border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">!</span>
+                    <span>市场有风险，投资需独立决策</span>
                 </div>
-                <div class="risk-item">
-                    <div class="risk-item-icon">!</div>
-                    <div class="risk-item-text">您将自行承担所有投资风险</div>
+                <div style="background: #fff3e0; color: #e65100; padding: 12px; border-radius: 8px; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">!</span>
+                    <span>您将自行承担所有投资风险</span>
                 </div>
             </div>
-            <div class="modal-buttons">
-                <button class="btn-modal btn-modal-cancel" onclick="hideRiskConfirm()">取消</button>
-                <button class="btn-modal btn-modal-confirm" onclick="confirmRiskAndPay()">确认风险并继续</button>
+            <div class="modal-buttons" style="flex-direction: column; gap: 12px;">
+                <button class="btn-modal btn-modal-cancel" onclick="hideRiskConfirmModal()" style="background: #f5f5f5; color: #666; padding: 14px; font-size: 16px;">取消</button>
+                <button class="btn-modal btn-modal-confirm" onclick="confirmRiskAndPay()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px; font-size: 16px;">确认风险并继续</button>
             </div>
         </div>
     </div>
@@ -1890,6 +1956,189 @@
         </div>
 
     </div>
+
+    <!-- 积分页面 -->
+    <div id="page-points" class="page">
+        <div class="header">
+            <button class="header-back" onclick="goBack()">←</button>
+            <h1>我的积分</h1>
+        </div>
+        <div class="detail-content">
+            <!-- 积分余额 -->
+            <div class="card">
+                <div class="card-title">积分余额</div>
+                <div style="text-align: center; padding: 40px 0;">
+                    <div style="font-size: 48px; font-weight: bold; color: var(--color-primary); margin-bottom: 8px;">
+                        <span id="points-balance">0</span> 积分
+                    </div>
+                    <div style="color: #666; font-size: 14px;">积分可用于兑换AI预测服务</div>
+                </div>
+            </div>
+
+            <!-- 充值选项 -->
+            <div class="card">
+                <div class="card-title">积分充值</div>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div class="recharge-option" onclick="showRechargeModal(100, 9.9)">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-size: 16px; font-weight: 600;">100积分</div>
+                                <div style="font-size: 12px; color: #666; margin-top: 4px;">赠送10积分</div>
+                            </div>
+                            <div style="font-size: 18px; font-weight: bold; color: var(--color-danger);">¥9.9</div>
+                        </div>
+                    </div>
+                    <div class="recharge-option" onclick="showRechargeModal(500, 49.9)">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-size: 16px; font-weight: 600;">500积分</div>
+                                <div style="font-size: 12px; color: #666; margin-top: 4px;">赠送60积分</div>
+                            </div>
+                            <div style="font-size: 18px; font-weight: bold; color: var(--color-danger);">¥49.9</div>
+                        </div>
+                    </div>
+                    <div class="recharge-option" onclick="showRechargeModal(1000, 99.9)">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-size: 16px; font-weight: 600;">1000积分</div>
+                                <div style="font-size: 12px; color: #666; margin-top: 4px;">赠送150积分</div>
+                            </div>
+                            <div style="font-size: 18px; font-weight: bold; color: var(--color-danger);">¥99.9</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 兑换选项 -->
+            <div class="card">
+                <div class="card-title">积分兑换</div>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div class="exchange-option" onclick="exchangePoints(100, 'AI预测服务1次')">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="font-size: 16px;">AI预测服务1次</div>
+                            <div style="font-size: 14px; color: var(--color-primary); font-weight: 600;">100积分</div>
+                        </div>
+                    </div>
+                    <div class="exchange-option" onclick="exchangePoints(200, 'AI预测服务3次')">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="font-size: 16px;">AI预测服务3次</div>
+                            <div style="font-size: 14px; color: var(--color-primary); font-weight: 600;">200积分</div>
+                        </div>
+                    </div>
+                    <div class="exchange-option" onclick="exchangePoints(500, 'AI预测服务10次')">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="font-size: 16px;">AI预测服务10次</div>
+                            <div style="font-size: 14px; color: var(--color-primary); font-weight: 600;">500积分</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 积分记录 -->
+            <div class="card">
+                <div class="card-title">积分记录</div>
+                <div id="points-history" style="max-height: 300px; overflow-y: auto;">
+                    <div style="text-align: center; padding: 40px 0; color: #999;">
+                        暂无积分记录
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 充值弹窗 -->
+    <div class="modal-overlay" id="recharge-modal">
+        <div class="modal">
+            <div class="modal-title">积分充值</div>
+            <div class="modal-content">
+                <div style="font-size: 18px; margin-bottom: 16px;">您将充值 <span id="recharge-points">100</span> 积分</div>
+                <div class="price-tag" id="recharge-price">¥9.9</div>
+                <div style="margin-bottom: 24px;">选择支付方式：</div>
+                <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+                    <div class="payment-option" data-method="wechat">
+                        <div style="width: 60px; height: 60px; background: #07C160; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">💚</div>
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">微信支付</div>
+                    </div>
+                    <div class="payment-option" data-method="alipay">
+                        <div style="width: 60px; height: 60px; background: #1677FF; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">💙</div>
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">支付宝</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-modal btn-modal-cancel" onclick="hideRechargeModal()">取消</button>
+                <button class="btn-modal btn-modal-confirm" onclick="confirmRecharge()">确认支付</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 数据管理页面 -->
+    <div id="page-data-management" class="page">
+        <div class="header">
+            <button class="header-back" onclick="goBack()">←</button>
+            <h1>数据管理</h1>
+        </div>
+        <div class="detail-content">
+            <div class="card">
+                <div class="card-title">个人数据管理</div>
+                <div style="line-height: 1.8; color: #666; font-size: 14px; margin-bottom: 24px;">
+                    <p>根据相关法律法规，您有权管理和删除您的个人数据。以下是您在本应用中存储的数据：</p>
+                </div>
+                
+                <div style="margin-bottom: 24px;">
+                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">存储的数据类型：</div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="color: var(--color-success);">✓</span>
+                            <span>用户协议与隐私政策同意状态</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="color: var(--color-success);">✓</span>
+                            <span>积分余额与交易记录</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="color: var(--color-success);">✓</span>
+                            <span>关注的行业板块</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button onclick="exportUserData()" style="background: var(--primary-gradient); color: white; border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+                        📤 导出我的数据
+                    </button>
+                    <button onclick="showDeleteDataConfirm()" style="background: var(--warning-gradient); color: white; border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+                        🗑️ 删除我的所有数据
+                    </button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">数据安全声明</div>
+                <div style="line-height: 1.8; color: #666; font-size: 14px;">
+                    <p style="margin-bottom: 12px;"><strong>数据存储：</strong>您的数据仅存储在本地设备中，不会上传至任何服务器。</p>
+                    <p style="margin-bottom: 12px;"><strong>数据加密：</strong>本地存储的数据采用浏览器内置的存储机制，确保数据安全。</p>
+                    <p style="margin-bottom: 12px;"><strong>数据使用：</strong>我们仅使用您的数据来提供和改进本应用的服务，不会用于其他目的。</p>
+                    <p><strong>数据删除：</strong>您可以随时删除您的所有数据，删除后数据将无法恢复。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除数据确认弹窗 -->
+    <div class="modal-overlay" id="delete-data-modal">
+        <div class="modal">
+            <div class="modal-title" style="color: var(--color-danger);">删除数据确认</div>
+            <div class="modal-content">
+                <p style="margin-bottom: 16px;">您确定要删除所有个人数据吗？</p>
+                <p style="color: var(--color-danger); font-size: 14px;">此操作不可恢复，删除后您的积分、关注记录等所有数据将被清除。</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-modal btn-modal-cancel" onclick="hideDeleteDataModal()">取消</button>
+                <button class="btn-modal btn-modal-confirm" style="background: var(--warning-gradient);" onclick="deleteUserData()">确认删除</button>
+            </div>
+        </div>
+    </div>
     <script>
         const industries = [
             { name: '人工智能', tag: '超级主线', heat: 92, trend: 'up', trendText: '持续走强', followed: false },
@@ -1902,26 +2151,33 @@
 
         const predictions = [
             { name: '人工智能', result: '短期走强', type: 'bullish' },
-            { name: '商业航天', result: '谨慎参与', type: 'cautious' },
-            { name: '创新药', result: '底部修复', type: 'recovery' },
             { name: '半导体', result: '趋势向好', type: 'bullish' },
-            { name: '新能源车', result: '反弹有限', type: 'watch' },
-            { name: '消费电子', result: '观察为主', type: 'watch' }
+            { name: '创新药', result: '底部修复', type: 'recovery' },
+            { name: '商业航天', result: '谨慎参与', type: 'cautious' }
         ];
 
         const industryChips = ['人工智能', '半导体', '创新药', '商业航天', '新能源车', '消费电子'];
 
         const companies = {
-            all: ['某材料公司', '某设备公司', '某制造龙头', '某研发企业', '某应用服务商', '某发射平台']
+            '人工智能': ['某AI芯片公司', '某算法公司', '某智能设备公司', '某AI应用服务商', '某数据公司'],
+            '商业航天': ['某航天材料公司', '某卫星制造公司', '某发射服务公司', '某航天设备公司', '某空间应用公司'],
+            '创新药': ['某制药龙头', '某生物技术公司', '某医药研发公司', '某医疗器械公司', '某医药流通公司'],
+            '半导体': ['某芯片设计公司', '某晶圆制造公司', '某封装测试公司', '某半导体设备公司', '某材料公司'],
+            '新能源汽车': ['某新能源车企', '某电池公司', '某电机公司', '某零部件公司', '某充电服务公司'],
+            '消费电子': ['某手机制造商', '某电子元器件公司', '某智能硬件公司', '某显示技术公司', '某声学公司']
         };
 
         let currentPage = 'home';
         let pageHistory = [];
-        let followedIndustries = new Set();
         let radarChart = null;
         let lineChart = null;
         let currentIndustry = null;
         let agreementAccepted = false;
+        let userPoints = 0;
+        let pointsHistory = [];
+        let currentRechargePoints = 0;
+        let currentRechargePrice = 0;
+        let selectedPaymentMethod = 'wechat';
 
         function init() {
             checkAgreement();
@@ -1932,6 +2188,205 @@
             setupNavigation();
             setupPullRefresh();
             setupAgreementCheckbox();
+            setupHomeSearch();
+            setupChainSearch();
+            loadUserPoints();
+            setupPaymentOptions();
+        }
+
+        function loadUserPoints() {
+            // 从本地存储加载积分数据
+            const savedPoints = localStorage.getItem('userPoints');
+            const savedHistory = localStorage.getItem('pointsHistory');
+            if (savedPoints) {
+                userPoints = parseInt(savedPoints);
+            }
+            if (savedHistory) {
+                pointsHistory = JSON.parse(savedHistory);
+            }
+            updatePointsDisplay();
+            renderPointsHistory();
+        }
+
+        function saveUserPoints() {
+            // 保存积分数据到本地存储
+            localStorage.setItem('userPoints', userPoints);
+            localStorage.setItem('pointsHistory', JSON.stringify(pointsHistory));
+        }
+
+        function updatePointsDisplay() {
+            document.getElementById('points-balance').textContent = userPoints;
+        }
+
+        function renderPointsHistory() {
+            const container = document.getElementById('points-history');
+            if (pointsHistory.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px 0; color: #999;">暂无积分记录</div>';
+                return;
+            }
+            
+            container.innerHTML = pointsHistory.map(item => `
+                <div class="points-history-item">
+                    <div>
+                        <div style="font-size: 14px; font-weight: 500;">${item.description}</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 4px;">${item.date}</div>
+                    </div>
+                    <div class="points-change ${item.change > 0 ? 'positive' : 'negative'}">
+                        ${item.change > 0 ? '+' : ''}${item.change}积分
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showPointsPage() {
+            showPage('points');
+        }
+
+        function showRechargeModal(points, price) {
+            currentRechargePoints = points;
+            currentRechargePrice = price;
+            document.getElementById('recharge-points').textContent = points;
+            document.getElementById('recharge-price').textContent = `¥${price}`;
+            document.getElementById('recharge-modal').classList.add('active');
+        }
+
+        function hideRechargeModal() {
+            document.getElementById('recharge-modal').classList.remove('active');
+        }
+
+        function setupPaymentOptions() {
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除其他选项的选中状态
+                    paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                    // 添加当前选项的选中状态
+                    this.classList.add('selected');
+                    // 更新选中的支付方式
+                    selectedPaymentMethod = this.dataset.method;
+                });
+            });
+        }
+
+        function confirmRecharge() {
+            // 模拟支付成功
+            setTimeout(() => {
+                // 增加积分
+                const totalPoints = currentRechargePoints + (currentRechargePoints >= 500 ? (currentRechargePoints >= 1000 ? 150 : 60) : 10);
+                userPoints += totalPoints;
+                
+                // 添加积分记录
+                pointsHistory.unshift({
+                    description: `充值${currentRechargePoints}积分（赠送${totalPoints - currentRechargePoints}积分）`,
+                    change: totalPoints,
+                    date: new Date().toLocaleString()
+                });
+                
+                // 保存数据
+                saveUserPoints();
+                
+                // 更新显示
+                updatePointsDisplay();
+                renderPointsHistory();
+                
+                // 关闭弹窗
+                hideRechargeModal();
+                
+                // 显示成功提示
+                alert('充值成功！');
+            }, 1000);
+        }
+
+        function exchangePoints(points, description) {
+            if (userPoints < points) {
+                alert('积分不足，无法兑换');
+                return;
+            }
+            
+            // 扣除积分
+            userPoints -= points;
+            
+            // 添加积分记录
+            pointsHistory.unshift({
+                description: `兑换${description}`,
+                change: -points,
+                date: new Date().toLocaleString()
+            });
+            
+            // 保存数据
+            saveUserPoints();
+            
+            // 更新显示
+            updatePointsDisplay();
+            renderPointsHistory();
+            
+            // 显示成功提示
+            alert('兑换成功！');
+        }
+
+        function showDataManagement() {
+            showPage('data-management');
+        }
+
+        function exportUserData() {
+            // 收集用户数据
+            const userData = {
+                points: userPoints,
+                pointsHistory: pointsHistory,
+                agreementAccepted: agreementAccepted,
+                exportDate: new Date().toLocaleString()
+            };
+            
+            // 转换为JSON字符串
+            const dataStr = JSON.stringify(userData, null, 2);
+            
+            // 创建Blob对象
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            // 创建下载链接
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `追了么用户数据_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            // 显示成功提示
+            alert('数据导出成功！');
+        }
+
+        function showDeleteDataConfirm() {
+            document.getElementById('delete-data-modal').classList.add('active');
+        }
+
+        function hideDeleteDataModal() {
+            document.getElementById('delete-data-modal').classList.remove('active');
+        }
+
+        function deleteUserData() {
+            // 清除本地存储的数据
+            localStorage.clear();
+            
+            // 重置全局变量
+            userPoints = 0;
+            pointsHistory = [];
+            agreementAccepted = false;
+            
+            // 更新显示
+            updatePointsDisplay();
+            renderPointsHistory();
+            renderIndustryList();
+            
+            // 关闭弹窗
+            hideDeleteDataModal();
+            
+            // 显示成功提示
+            alert('数据删除成功！');
+            
+            // 跳转到首页
+            showPage('home');
         }
 
         function checkAgreement() {
@@ -1983,28 +2438,54 @@
             showPage('compliance');
         }
 
-        function showPaymentModal() {
-            document.getElementById('risk-confirm-modal').classList.add('active');
+        function showRiskConfirmModal() {
+            const modal = document.getElementById('risk-confirm-modal');
+            if (modal) {
+                modal.classList.add('active');
+            }
         }
 
-        function hideRiskConfirm() {
-            document.getElementById('risk-confirm-modal').classList.remove('active');
+        function hideRiskConfirmModal() {
+            const modal = document.getElementById('risk-confirm-modal');
+            if (modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        function showPaymentModal() {
+            const modal = document.getElementById('payment-modal');
+            if (modal) {
+                modal.classList.add('active');
+            }
+        }
+
+        function hidePaymentModal() {
+            const modal = document.getElementById('payment-modal');
+            if (modal) {
+                modal.classList.remove('active');
+            }
         }
 
         function confirmRiskAndPay() {
-            hideRiskConfirm();
-            document.getElementById('payment-modal').classList.add('active');
+            hideRiskConfirmModal();
+            showPaymentModal();
         }
 
         function startAIPrediction() {
-            showPaymentModal();
+            showRiskConfirmModal();
         }
 
         function confirmPayment() {
             hidePaymentModal();
-            document.getElementById('ai-button-section').style.display = 'none';
-            document.getElementById('prediction-section').style.display = 'block';
-            renderPredictionList();
+            const aiButtonSection = document.getElementById('ai-button-section');
+            const predictionSection = document.getElementById('prediction-section');
+            if (aiButtonSection) {
+                aiButtonSection.style.display = 'none';
+            }
+            if (predictionSection) {
+                predictionSection.style.display = 'block';
+                renderPredictionList();
+            }
         }
 
         function setupPullRefresh() {
@@ -2079,9 +2560,10 @@
         function renderPredictionList() {
             const container = document.getElementById('prediction-list');
             container.innerHTML = predictions.map(item => `
-                <div class="prediction-item" onclick="goToAIDetail('${item.name}')">
-                    <div class="prediction-name">${item.name}</div>
-                    <div class="prediction-result ${item.type}">AI预测：${item.result}</div>
+                <div class="industry-chip" style="--bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%); cursor: pointer;" onclick="goToAIDetail('${item.name}')">
+                    <div style="font-size: 24px; margin-bottom: 12px;">${item.name === '人工智能' ? '🤖' : item.name === '半导体' ? '💻' : item.name === '创新药' ? '💊' : '🚀'}</div>
+                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">${item.name}</div>
+                    <div class="prediction-result ${item.type}" style="font-size: 13px; padding: 6px 12px; border-radius: 16px; display: inline-block;">${item.result}</div>
                 </div>
             `).join('');
         }
@@ -2094,20 +2576,32 @@
         }
 
         function renderCompanyLists() {
-            document.getElementById('all-companies').innerHTML = companies.all.map(name => 
-                `<div class="company-item" onclick="goToCompanyDetail('${name}')">${name}</div>`
-            ).join('');
+            // 不再使用companies.all，因为已经改为按行业分类
+            // 此函数保留以确保兼容性
         }
 
         function goToDetail(name) {
             currentIndustry = name;
             document.getElementById('detail-title').textContent = name;
             document.getElementById('overview-main').textContent = name;
-            updateFollowButtons();
             showPage('detail');
             setTimeout(() => {
                 initCharts();
+                renderRelatedCompanies(name);
             }, 100);
+        }
+
+        function renderRelatedCompanies(industryName) {
+            const container = document.getElementById('related-companies');
+            const industryCompanies = companies[industryName] || [];
+            
+            if (industryCompanies.length > 0) {
+                container.innerHTML = industryCompanies.map(name => 
+                    `<div class="company-item" onclick="goToCompanyDetail('${name}')">${name}</div>`
+                ).join('');
+            } else {
+                container.innerHTML = '<div style="text-align: center; color: #999; padding: 20px;">暂无相关公司数据</div>';
+            }
         }
 
         function goToCompanies(name) {
@@ -2120,75 +2614,19 @@
             showPage('company-detail');
         }
 
-        function toggleFollow(name, btn) {
-            if (followedIndustries.has(name)) {
-                followedIndustries.delete(name);
-                btn.textContent = '追';
-                btn.classList.remove('followed');
-            } else {
-                followedIndustries.add(name);
-                btn.textContent = '已追';
-                btn.classList.add('followed');
-                share();
-            }
-            updateFollowButtons();
-            renderIndustryList();
-        }
 
-        function handleFollowAction(action) {
-            if (currentIndustry) {
-                if (action === 'follow' && !followedIndustries.has(currentIndustry)) {
-                    followedIndustries.add(currentIndustry);
-                } else if (action === 'unfollow' && followedIndustries.has(currentIndustry)) {
-                    followedIndustries.delete(currentIndustry);
-                }
-                updateFollowButtons();
-                renderIndustryList();
-            }
-        }
 
-        function updateFollowButtons() {
-            const isFollowed = currentIndustry && followedIndustries.has(currentIndustry);
-            const followBtn = document.getElementById('detail-follow-btn');
-            const unfollowBtn = document.getElementById('detail-unfollow-btn');
-            const shareBtn = document.getElementById('detail-share-btn');
-            
-            if (followBtn && unfollowBtn && shareBtn) {
-                if (isFollowed) {
-                    followBtn.style.display = 'none';
-                    unfollowBtn.style.display = 'block';
-                    shareBtn.classList.add('active');
-                    unfollowBtn.textContent = '已追';
-                } else {
-                    followBtn.style.display = 'block';
-                    unfollowBtn.style.display = 'block';
-                    shareBtn.classList.remove('active');
-                    followBtn.textContent = '追了';
-                    unfollowBtn.textContent = '不追';
-                }
-            }
-        }
 
-        function share() {
-            document.getElementById('share-modal').classList.add('active');
-        }
 
-        function hideShareModal() {
-            document.getElementById('share-modal').classList.remove('active');
-        }
+
+
+
 
         function showPaymentModal() {
             document.getElementById('payment-modal').classList.add('active');
         }
 
-        function hidePaymentModal() {
-            document.getElementById('payment-modal').classList.remove('active');
-        }
 
-        function confirmPayment() {
-            hidePaymentModal();
-            showPage('ai-detail');
-        }
 
         function showPage(pageName) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -2227,6 +2665,241 @@
                 item.addEventListener('click', () => {
                     showPage(item.dataset.page);
                 });
+            });
+        }
+
+        function setupHomeSearch() {
+            const searchInput = document.getElementById('home-search-input');
+            const searchBtn = document.getElementById('home-search-btn');
+            const searchError = document.getElementById('search-error');
+            const searchResults = document.getElementById('search-results');
+            const industryList = document.getElementById('industry-list-home');
+            const riskWarning = document.querySelector('.risk-warning');
+            const pullRefresh = document.getElementById('pull-refresh');
+
+            function validateInput(input) {
+                input = input.trim();
+                // 验证6位数字股票代码
+                if (/^\d{6}$/.test(input)) {
+                    return { valid: true, type: 'stock' };
+                }
+                // 验证板块名称
+                const validSectors = ['人工智能', '半导体', '创新药', '商业航天', '新能源汽车', '消费电子'];
+                if (validSectors.includes(input)) {
+                    return { valid: true, type: 'sector' };
+                }
+                return { valid: false };
+            }
+
+            function performSearch() {
+                const input = searchInput.value;
+                const validation = validateInput(input);
+
+                if (!validation.valid) {
+                    searchError.style.display = 'block';
+                    searchResults.style.display = 'none';
+                    industryList.style.display = 'grid';
+                    riskWarning.style.display = 'block';
+                    pullRefresh.style.display = 'block';
+                    return;
+                }
+
+                searchError.style.display = 'none';
+                industryList.style.display = 'none';
+                riskWarning.style.display = 'none';
+                pullRefresh.style.display = 'none';
+                searchResults.style.display = 'block';
+
+                if (validation.type === 'sector') {
+                    // 显示板块搜索结果
+                    const sectorData = industries.find(industry => industry.name === input);
+                    if (sectorData) {
+                        searchResults.innerHTML = `
+                            <div class="industry-item" onclick="goToDetail('${sectorData.name}')">
+                                <div class="industry-header">
+                                    <div class="industry-rank">🔍</div>
+                                    <div style="flex: 1;">
+                                        <div class="industry-name">${sectorData.name}</div>
+                                        <span class="industry-tag">${sectorData.tag}</span>
+                                    </div>
+                                </div>
+                                <div class="industry-meta">
+                                    <span class="hot-score">热度${sectorData.heat}</span>
+                                    <span style="display: flex; align-items: center; gap: 4px;">
+                                        <span class="trend-${sectorData.trend}">${sectorData.trend === 'up' ? '↑' : sectorData.trend === 'down' ? '↓' : '→'}</span>
+                                        <span class="trend-text">${sectorData.trendText}</span>
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                } else if (validation.type === 'stock') {
+                    // 显示股票搜索结果
+                    searchResults.innerHTML = `
+                        <div class="card">
+                            <div class="card-title">股票搜索结果</div>
+                            <div style="padding: 16px; text-align: center;">
+                                <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">股票代码: ${input}</div>
+                                <div style="color: #666; margin-bottom: 16px;">暂无详细数据</div>
+                                <button onclick="goBack()" style="background: var(--primary-gradient); color: white; border: none; padding: 12px 24px; border-radius: 20px; font-size: 14px; cursor: pointer;">返回</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+            // 清空搜索框时恢复显示
+            searchInput.addEventListener('input', function() {
+                if (this.value === '') {
+                    searchError.style.display = 'none';
+                    searchResults.style.display = 'none';
+                    industryList.style.display = 'grid';
+                    riskWarning.style.display = 'block';
+                    pullRefresh.style.display = 'block';
+                }
+            });
+        }
+
+        function setupChainSearch() {
+            const searchInput = document.getElementById('chain-search-input');
+            const searchBtn = document.getElementById('chain-search-btn');
+            const suggestions = document.getElementById('chain-search-suggestions');
+            const loading = document.getElementById('chain-search-loading');
+            const results = document.getElementById('chain-search-results');
+            const industryGrid = document.getElementById('industry-grid');
+            const sectionTitle = document.getElementById('chain-section-title');
+
+            // 模拟公司数据
+            const companyData = [
+                { name: '某材料公司', code: '600001' },
+                { name: '某设备公司', code: '600002' },
+                { name: '某制造龙头', code: '600003' },
+                { name: '某研发企业', code: '600004' },
+                { name: '某应用服务商', code: '600005' },
+                { name: '某发射平台', code: '600006' }
+            ];
+
+            function showSuggestions(input) {
+                if (!input.trim()) {
+                    suggestions.style.display = 'none';
+                    return;
+                }
+
+                const filteredCompanies = companyData.filter(company => 
+                    company.name.includes(input) || company.code.includes(input)
+                );
+
+                if (filteredCompanies.length > 0) {
+                    suggestions.style.display = 'block';
+                    suggestions.innerHTML = filteredCompanies.map(company => `
+                        <div style="padding: 12px; cursor: pointer; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between;">
+                            <span>${company.name}</span>
+                            <span style="color: #999; font-size: 12px;">${company.code}</span>
+                        </div>
+                    `).join('');
+
+                    // 添加点击事件
+                    suggestions.querySelectorAll('div').forEach((item, index) => {
+                        item.addEventListener('click', () => {
+                            searchInput.value = filteredCompanies[index].name;
+                            suggestions.style.display = 'none';
+                            performSearch();
+                        });
+                    });
+                } else {
+                    suggestions.style.display = 'none';
+                }
+            }
+
+            function performSearch() {
+                const input = searchInput.value.trim();
+                if (!input) return;
+
+                suggestions.style.display = 'none';
+                loading.style.display = 'block';
+                industryGrid.style.display = 'none';
+                sectionTitle.style.display = 'none';
+                results.style.display = 'none';
+
+                // 模拟搜索延迟
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                    
+                    const matchedCompanies = companyData.filter(company => 
+                        company.name.includes(input) || company.code.includes(input)
+                    );
+
+                    if (matchedCompanies.length > 0) {
+                        results.style.display = 'block';
+                        results.innerHTML = `
+                            <div class="card">
+                                <div class="card-title">搜索结果</div>
+                                <div style="display: flex; flex-direction: column; gap: 12px;">
+                                    ${matchedCompanies.map(company => `
+                                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #f8f9fa; border-radius: 8px; cursor: pointer;" onclick="goToCompanyDetail('${company.name}')">
+                                            <div>
+                                                <div style="font-size: 16px; font-weight: 600;">${company.name}</div>
+                                                <div style="font-size: 12px; color: #999; margin-top: 4px;">股票代码: ${company.code}</div>
+                                            </div>
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="9 18 15 12 9 6"></polyline>
+                                            </svg>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        results.style.display = 'block';
+                        results.innerHTML = `
+                            <div class="card">
+                                <div class="card-title">搜索结果</div>
+                                <div style="padding: 40px; text-align: center; color: #999;">
+                                    <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+                                    <div style="margin-bottom: 8px;">未找到相关公司</div>
+                                    <div style="font-size: 14px;">请尝试其他关键词</div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }, 800);
+            }
+
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+            // 实时输入提示
+            searchInput.addEventListener('input', function() {
+                showSuggestions(this.value);
+            });
+
+            // 点击其他地方关闭提示
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !suggestions.contains(e.target)) {
+                    suggestions.style.display = 'none';
+                }
+            });
+
+            // 清空搜索框时恢复显示
+            searchInput.addEventListener('input', function() {
+                if (this.value === '') {
+                    suggestions.style.display = 'none';
+                    loading.style.display = 'none';
+                    results.style.display = 'none';
+                    industryGrid.style.display = 'grid';
+                    sectionTitle.style.display = 'block';
+                }
             });
         }
 
@@ -2310,11 +2983,7 @@
             }
         }
 
-        function showFollowedList() {
-            const followedList = industries.filter(i => followedIndustries.has(i.name));
-            renderIndustryList('followed-list', followedList);
-            showPage('followed');
-        }
+
 
         function showPredictionHistory() {
             const container = document.getElementById('history-list');
@@ -2333,6 +3002,21 @@
 
         function goToAIDetail(name) {
             document.getElementById('ai-detail-title').textContent = name + ' · AI预测';
+            
+            // 更新行业名称
+            const industryName = document.getElementById('industry-name');
+            if (industryName) {
+                if (name === '商业航天') {
+                    industryName.textContent = '商业航天 / 卫星互联网';
+                } else if (name === '人工智能') {
+                    industryName.textContent = '人工智能 / 大模型';
+                } else if (name === '半导体') {
+                    industryName.textContent = '半导体 / 芯片';
+                } else if (name === '创新药') {
+                    industryName.textContent = '创新药 / 生物医药';
+                }
+            }
+            
             showPage('ai-detail');
         }
 
